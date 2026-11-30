@@ -391,6 +391,7 @@ function calcItems(){
  });
 }
 function supplierDeadlines(calculated){
+ if(!state.eventDate)return [];
  const by={};
  calculated.filter(x=>x.order>0).forEach(item=>{
   const s=item.supplier||"その他";(by[s]||(by[s]=[])).push(item);
@@ -422,8 +423,10 @@ function renderSupplierSettings(){
 function renderDeadlines(calculated){
  const entries=supplierDeadlines(calculated);
  if(!entries.length){
-  $("deadlineGrid").innerHTML='<div class="empty" style="grid-column:1/-1">追加発注が必要な食材はありません。在庫でまかなえる見込みです。</div>';
-  $("kpiDeadline").textContent="追加発注なし";$("kpiDeadlineNote").textContent="在庫を確認してください";return;
+  const needsOrder=calculated.some(x=>x.order>0);
+  const message=!state.eventDate?"宴会日を入力すると、仕入先ごとの発注締切を表示します。":(needsOrder?"追加発注はありますが、締切を計算する宴会日が未設定です。":"追加発注が必要な食材はありません。在庫でまかなえる見込みです。");
+  $("deadlineGrid").innerHTML='<div class="empty" style="grid-column:1/-1">' + message + '</div>';
+  $("kpiDeadline").textContent=state.eventDate?"追加発注なし":"日付未設定";$("kpiDeadlineNote").textContent=state.eventDate?"在庫を確認してください":"宴会日を設定してください";return;
  }
  $("deadlineGrid").innerHTML=entries.map(e=>{
   const st=deadlineStatus(e);
@@ -493,7 +496,7 @@ function outputLines(){
   "人数：大人"+state.adults+"名／子ども"+state.children+"名（換算 "+effectiveServings().toFixed(1)+"名分）",
   "予備量：+"+state.buffer+"%",
   "","■ 仕入先別・発注締切",
-  ...(deadlines.length?deadlines.map(e=>e.name+"："+dateLabel(e.date)+" "+e.time+"（"+e.days+"営業日前）"):["追加発注なし"]),
+  ...(deadlines.length?deadlines.map(e=>e.name+"："+dateLabel(e.date)+" "+e.time+"（"+e.days+"営業日前）"):[state.eventDate?"追加発注なし":"宴会日未設定のため締切未計算"]),
   "","■ 仕込み・発注表",
   "食材｜仕入先｜仕込み目安｜現在庫｜追加発注｜手配状況",
   ...c.map(x=>[x.name,x.supplier,fmtQty(x.prep,x.unit),fmtQty(x.stock,x.unit),fmtQty(x.order,x.unit),x.order===0?"在庫で充足":(x.ordered?"手配済":"未手配")].join("｜")),

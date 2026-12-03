@@ -571,7 +571,7 @@
           </div>
           <div class="form-grid">
             <div class="field"><label for="tripDate">いつ でかける？</label><input type="date" id="tripDate"></div>
-            <div class="field"><label for="transport">どうやって いく？</label><select id="transport"><option value="car">🚗 車・レンタカー</option><option value="train">🚄 電車・新幹線</option><option value="plane">✈️ 飛行機＋現地交通</option><option value="mixed">🚃 いろいろ組み合わせ</option></select></div>
+            <div class="field"><label for="transport">どうやって いく？</label><select id="transport"><option value="car">🚗 くるま</option><option value="train">🚄 でんしゃ・しんかんせん</option><option value="plane">✈️ ひこうき</option><option value="mixed">🚃 いろいろ</option></select></div>
             <div class="field wide">
               <div class="range-row"><label for="days">なんにち いく？</label><span class="range-value" id="daysValue">2日間</span></div>
               <input type="range" id="days" min="1" max="5" value="2" step="1">
@@ -665,6 +665,7 @@
       var regionKana = {"北海道・東北":"ほっかいどう・とうほく","関東":"かんとう","中部":"ちゅうぶ","近畿":"きんき","中国":"ちゅうごく","四国":"しこく","九州・沖縄":"きゅうしゅう・おきなわ"};
 
       var generations = ["祖父母世代","おとな世代","こども世代","家族・その他"];
+      var generationLabels = {"祖父母世代":"おじいちゃん・おばあちゃん","おとな世代":"おとな","こども世代":"こども","家族・その他":"そのほか"};
       var regions = ["すべて","北海道・東北","関東","中部","近畿","中国","四国","九州・沖縄"];
       var prefectures = [
         {name:"北海道",region:"北海道・東北",emoji:"🐻",tags:["nature","food","animals","outdoor"],intro:"雄大な自然と、おいしいものをめぐる旅。",spots:["旭山動物園","小樽運河","富良野の花畑"]},
@@ -716,17 +717,17 @@
         {name:"沖縄県",region:"九州・沖縄",emoji:"🐠",tags:["sea","nature","food","animals","outdoor"],intro:"青い海と島の文化、のんびりした時間を楽しむ旅。",spots:["美ら海水族館","首里城公園","古宇利島"]}
       ];
       var activity = {
-        nature:"自然の景色を楽しむ散策・展望スポットめぐり",
-        food:"地元の名物や旬の味を楽しむご当地ランチ",
-        history:"歴史ある町並みや文化スポットをゆっくり見学",
-        animals:"動物や生きものに出会えるスポットへ",
-        outdoor:"景色のよい場所で気軽なそとあそび体験",
-        onsen:"温泉・足湯でひと休み。無理せずリラックス",
-        hands:"みんなで楽しめるものづくり・文化体験",
-        theme:"家族みんなで盛り上がるレジャーを満喫",
-        shopping:"地元のお店や市場でおみやげ探し",
-        city:"街歩きとカフェで、気ままな寄り道タイム",
-        sea:"海辺の景色や水辺のアクティビティを楽しむ"
+        nature:"しぜんの けしきを たのしむ さんぽ",
+        food:"その まちの おいしい ごはんを たべよう",
+        history:"むかしの まちなみや ぶんかを みてみよう",
+        animals:"どうぶつや いきものに あいに いこう",
+        outdoor:"そとで あそんだり、たいけんを しよう",
+        onsen:"おんせんや あしゆで ひとやすみ",
+        hands:"みんなで ものづくりを たのしもう",
+        theme:"かぞくで あそべる ところを たのしもう",
+        shopping:"おみせや いちばで おみやげを さがそう",
+        city:"まちを あるいて、カフェで ひとやすみ",
+        sea:"うみの けしきや みずあそびを たのしもう"
       };
       var profiles = [
         {name:"おばあちゃん",generation:"祖父母世代",likes:["food","onsen","history","nature"]},
@@ -766,7 +767,7 @@
         root.innerHTML = profiles.map(function(p,index){
           return '<article class="profile-card" data-profile="'+index+'"><div class="profile-top">'+
             '<div class="field"><label>なまえ</label><input class="profile-name" type="text" data-action="name" value="'+esc(p.name)+'" placeholder="例：おじいちゃん"></div>'+
-            '<div class="field"><label>だれ？</label><select data-action="generation">'+generations.map(function(g){return '<option'+(p.generation===g?' selected':'')+'>'+g+'</option>';}).join("")+'</select></div>'+
+            '<div class="field"><label>だれ？</label><select data-action="generation">'+generations.map(function(g){return '<option value="'+g+'"'+(p.generation===g?' selected':'')+'>'+(generationLabels[g] || g)+'</option>';}).join("")+'</select></div>'+
             (profiles.length>1?'<button class="btn btn-quiet btn-small remove-profile" data-action="remove" aria-label="'+esc(p.name)+'を削除">✕ 削除</button>':'<span></span>')+
             '</div><div class="soft-label" style="margin-bottom:8px">すきなことを えらんでね（いくつでも OK）</div><div class="interest-row">'+
             interests.map(function(i){return '<button type="button" class="interest-chip" data-action="like" data-like="'+i.id+'" aria-pressed="'+(p.likes.indexOf(i.id)!==-1)+'">'+i.icon+' '+i.label+'</button>';}).join("")+
@@ -846,7 +847,7 @@
       }
       function updateSummary() {
         el("summaryPeople").textContent=profiles.length+"人";
-        el("summaryDays").textContent=el("days").value+"日間";
+        el("summaryDays").textContent=el("days").value+"にちかん";
         el("summaryBudget").textContent=Number(el("budget").value).toLocaleString("ja-JP")+"円";
       }
       function updateProgress() {
@@ -860,9 +861,9 @@
       }
       function formatBudget(v) { return Number(v)>=10000 ? (Number(v)/10000)+"万円" : Number(v).toLocaleString("ja-JP")+"円"; }
       function updateControls() {
-        el("daysValue").textContent=el("days").value+"日間";
+        el("daysValue").textContent=el("days").value+"にちかん";
         el("budgetValue").textContent=formatBudget(el("budget").value);
-        var pace=["ゆったり","のんびり","ほどよく","しっかり","たっぷり満喫"];
+        var pace=["ゆっくり","のんびり","ちょうどよく","たっぷり","いっぱい"];
         el("paceValue").textContent=pace[Number(el("pace").value)-1];
         updateSummary(); updateProgress();
       }
@@ -879,14 +880,14 @@
         return chosen ? {id:chosen.id,label:chosen.label,text:activity[chosen.id] || "家族で楽しめる体験を満喫"} : {id:"nature",label:"自然",text:activity.nature};
       }
       function transportText() {
-        var map={car:"車・レンタカー",train:"電車・新幹線",plane:"飛行機＋現地交通",mixed:"いろいろ組み合わせ"};
+        var map={car:"くるま",train:"でんしゃ・しんかんせん",plane:"ひこうき",mixed:"いろいろな のりもの"};
         return map[el("transport").value] || map.car;
       }
       function formatDate(dateStr) {
         if (!dateStr) return "日程未定";
         var d=new Date(dateStr+"T00:00:00");
         if (isNaN(d.getTime())) return "日程未定";
-        return (d.getMonth()+1)+"月"+d.getDate()+"日（"+["日","月","火","水","木","金","土"][d.getDay()]+"）";
+        return (d.getMonth()+1)+"がつ"+d.getDate()+"にち（"+["にち","げつ","か","すい","もく","きん","ど"][d.getDay()]+"）";
       }
       function generateItinerary() {
         var pref=getPref(selectedPref), days=Number(el("days").value), pace=Number(el("pace").value);
@@ -922,7 +923,7 @@
         var p=getPref(selectedPref);
         el("printSub").textContent=p.name+"　｜　"+formatDate(el("tripDate").value)+"出発　｜　"+itinerary.length+"日間";
         el("planContent").innerHTML='<div class="plan-days">'+itinerary.map(function(d){
-          return '<article class="day-card"><div class="day-head"><strong>DAY '+String(d.day).padStart(2,"0")+'　'+(d.day===1?"旅のはじまり":d.day===itinerary.length?"旅のしめくくり":"家族で楽しむ一日")+'</strong><span>'+formatDate(addDays(el("tripDate").value,d.day-1))+'</span></div><div class="timeline">'+
+          return '<article class="day-card"><div class="day-head"><strong>DAY '+String(d.day).padStart(2,"0")+'　'+(d.day===1?"たびの はじまり":d.day===itinerary.length?"たびの おわり":"かぞくで たのしむ いちにち")+'</strong><span>'+formatDate(addDays(el("tripDate").value,d.day-1))+'</span></div><div class="timeline">'+
             d.rows.map(function(r,idx){return '<div class="time-row"><div class="time-label">'+r.time+'</div><div class="time-content"><strong>'+r.title+'</strong><input type="text" data-day="'+(d.day-1)+'" data-row="'+idx+'" value="'+esc(r.text)+'" aria-label="DAY '+d.day+' '+r.title+'"><small>'+r.sub+'</small></div><div class="time-emoji">'+r.emoji+'</div></div>';}).join("")+
             '</div></article>';
         }).join("")+'</div><div class="note-box"><strong>🎒 出発前にチェック</strong><br>交通手段：'+transportText()+' ／ 予算目安：1人 '+formatBudget(el("budget").value)+' ／ 家族の人数：'+profiles.length+'人<br>あいている時間や おやすみの日は、おでかけまえに かくにんしてね。</div>';

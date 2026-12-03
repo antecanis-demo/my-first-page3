@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>おでかけ家族会議｜みんながうれしい旅プラン</title>
+  <style>
+    :root {
+      --ink:#213a34; --muted:#71817a; --green:#286456; --green-dark:#194b40;
+      --mint:#e5f0e9; --cream:#f7f5ef; --paper:#fffefa; --line:#e7e8df;
+      --orange:#e9a66f; --orange-pale:#fff0e2; --lavender:#eeeaf7;
+      --shadow:0 14px 42px rgba(31,62,51,.08); --radius:22px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--cream); color:var(--ink); font-family:ui-rounded,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif; line-height:1.65; }
+    button,input,select,textarea { font:inherit; }
+    button { cursor:pointer; }
+    a { color:inherit; }
+    .wrap { width:min(1160px, calc(100% - 36px)); margin:0 auto; }
+    .topbar { padding:17px 0; border-bottom:1px solid rgba(33,58,52,.07); background:rgba(255,254,250,.76); }
+    .topbar-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:850; letter-spacing:.02em; }
+    .brand-mark { display:grid; place-items:center; width:40px; height:40px; border-radius:14px; background:var(--green); color:white; font-size:21px; }
+    .brand small { display:block; color:var(--muted); font-size:10px; letter-spacing:.12em; font-weight:700; }
+    .top-note { color:var(--muted); font-size:12px; }
+    .hero { padding:48px 0 34px; }
+    .hero-grid { display:grid; grid-template-columns:1.2fr .8fr; align-items:center; gap:30px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:7px; padding:6px 12px; border-radius:999px; background:var(--mint); color:var(--green-dark); font-size:12px; font-weight:800; letter-spacing:.06em; }
+    h1 { margin:14px 0 12px; font-size:clamp(30px,5vw,52px); line-height:1.22; letter-spacing:-.045em; }
+    h1 span { color:var(--green); }
+    .hero p { margin:0; max-width:620px; color:#64766e; font-size:15px; }
+    .hero-art { min-height:192px; display:flex; justify-content:center; align-items:center; position:relative; }
+    .art-card { width:min(330px,100%); min-height:174px; border-radius:28px; background:#e7efe5; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); }
+    .art-sun { position:absolute; width:82px; height:82px; border-radius:50%; background:#f2c38e; top:18px; right:36px; }
+    .art-hill { position:absolute; width:255px; height:118px; border-radius:50% 50% 0 0; background:#9dbda4; bottom:-58px; left:-24px; transform:rotate(-8deg); }
+    .art-hill.two { width:220px; height:100px; left:auto; right:-30px; background:#719984; transform:rotate(12deg); }
+    .family-emoji { z-index:2; position:relative; font-size:57px; letter-spacing:-13px; padding-right:13px; filter:drop-shadow(0 6px 4px rgba(20,50,37,.12)); margin-top:16px; }
+    .floating-note { position:absolute; z-index:3; background:var(--paper); border-radius:14px; padding:8px 12px; box-shadow:var(--shadow); font-size:11px; font-weight:800; }
+    .note-one { top:10px; left:2px; transform:rotate(-5deg); }
+    .note-two { bottom:10px; right:0; transform:rotate(4deg); }
+    .steps { display:flex; gap:10px; padding:0 0 22px; overflow-x:auto; }
+    .step { display:flex; align-items:center; gap:9px; padding:9px 14px; background:rgba(255,254,250,.72); border:1px solid var(--line); border-radius:999px; color:#64766e; font-size:12px; font-weight:750; white-space:nowrap; text-decoration:none; }
+    .step b { display:grid; place-items:center; width:23px; height:23px; border-radius:50%; background:var(--mint); color:var(--green); font-size:11px; }
+    .step:hover { border-color:#b7cfc1; color:var(--green-dark); }
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) 320px; align-items:start; gap:22px; padding-bottom:60px; }
+    .main-col { min-width:0; display:grid; gap:22px; }
+    .side-col { min-width:0; display:grid; gap:16px; position:sticky; top:14px; }
+    .panel { min-width:0; padding:25px; border:1px solid rgba(33,58,52,.07); background:var(--paper); border-radius:var(--radius); box-shadow:var(--shadow); scroll-margin-top:18px; }
+    .section-head { display:flex; align-items:flex-start; justify-content:space-between; gap:15px; margin-bottom:19px; }
+    .section-title { display:flex; gap:12px; align-items:flex-start; }
+    .section-num { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:13px; background:var(--mint); color:var(--green); font-weight:900; }
+    h2 { margin:0; font-size:20px; line-height:1.35; letter-spacing:-.02em; }
+    .section-sub { margin:4px 0 0; color:var(--muted); font-size:12px; }
+    .soft-label { font-size:11px; color:var(--muted); font-weight:800; letter-spacing:.07em; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; border:0; border-radius:12px; padding:11px 15px; font-size:13px; font-weight:800; transition:.18s ease; }
+    .btn:hover { transform:translateY(-1px); filter:brightness(.98); }
+    .btn-primary { background:var(--green); color:white; box-shadow:0 6px 14px rgba(40,100,86,.16); }
+    .btn-primary:hover { background:var(--green-dark); }
+    .btn-light { background:#f0f3ed; color:var(--green-dark); }
+    .btn-outline { background:transparent; border:1px solid var(--line); color:var(--ink); }
+    .btn-quiet { background:transparent; color:var(--muted); padding:7px 9px; }
+    .btn-small { padding:7px 10px; font-size:11px; border-radius:9px; }
+    .profile-list { display:grid; gap:12px; }
+    .profile-card { border:1px solid var(--line); border-radius:17px; padding:15px; background:#fff; min-width:0; }
+    .profile-top { display:grid; grid-template-columns:minmax(0,1fr) 150px auto; gap:9px; align-items:center; margin-bottom:12px; }
+    .field { display:grid; gap:5px; min-width:0; }
+    .field label { color:#75847d; font-size:10px; font-weight:800; }
+    input[type="text"],input[type="date"],select,textarea { width:100%; min-width:0; border:1px solid #dfe5dc; border-radius:10px; padding:10px 11px; color:var(--ink); background:#fff; outline:none; }
+    input:focus,select:focus,textarea:focus { border-color:#75a48f; box-shadow:0 0 0 3px rgba(117,164,143,.13); }
+    .profile-name { font-weight:800; }
+    .remove-profile { align-self:end; color:#9a7770; }
+    .interest-row { display:flex; flex-wrap:wrap; gap:7px; }
+    .interest-chip { display:inline-flex; align-items:center; gap:5px; border:1px solid #e6e9e2; background:#fafbf8; color:#687970; border-radius:999px; padding:6px 10px; font-size:11px; font-weight:750; }
+    .interest-chip[aria-pressed="true"] { background:var(--mint); border-color:#b9d1c2; color:var(--green-dark); }
+    .interest-chip:hover { border-color:#a8c8b6; }
+    .common-box { margin-top:15px; padding:13px 15px; border-radius:14px; background:#f5f7f1; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .common-box strong { font-size:12px; }
+    .common-box span { color:var(--muted); font-size:11px; }
+    .common-tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .common-tag { padding:4px 8px; border-radius:999px; background:#fff; color:var(--green-dark); font-size:10px; font-weight:800; }
+    .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .form-grid .wide { grid-column:1/-1; }
+    .destination-tools { display:grid; grid-template-columns:minmax(0,1fr) 180px; gap:10px; margin-bottom:13px; }
+    .region-row { display:flex; gap:6px; overflow-x:auto; padding:2px 0 10px; }
+    .region-btn { border:1px solid var(--line); color:#6e7e76; background:white; white-space:nowrap; border-radius:999px; padding:6px 11px; font-size:10px; font-weight:800; }
+    .region-btn.active { background:var(--green); border-color:var(--green); color:white; }
+    .pref-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:7px; max-height:220px; overflow-y:auto; padding:2px 3px 3px 0; }
+    .pref-btn { min-width:0; background:#fafbf8; border:1px solid #e7eae3; color:#53675e; border-radius:9px; padding:8px 4px; font-size:11px; font-weight:750; }
+    .pref-btn:hover { border-color:#9dbfac; background:#f0f6f1; }
+    .pref-btn.selected { color:white; border-color:var(--green); background:var(--green); }
+    .recommend-block { margin-top:19px; }
+    .recommend-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+    .recommend-head strong { font-size:13px; }
+    .recommend-head span { color:var(--muted); font-size:10px; }
+    .recommend-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+    .recommend-card { text-align:left; min-width:0; border:1px solid var(--line); border-radius:14px; padding:12px; background:#fff; color:var(--ink); }
+    .recommend-card:hover { border-color:#a4c2b0; transform:translateY(-1px); }
+    .recommend-card.current { background:#f1f7f1; border-color:#9fc2ac; }
+    .recommend-card .rank { font-size:10px; color:#8c9b92; font-weight:800; }
+    .recommend-card strong { display:block; font-size:15px; margin:2px 0; }
+    .recommend-card small { display:block; color:var(--muted); font-size:10px; line-height:1.45; }
+    .scorebar { height:4px; border-radius:99px; overflow:hidden; background:#edf0e9; margin-top:9px; }
+    .scorebar i { display:block; height:100%; background:#75a48f; border-radius:99px; }
+    .selected-destination { display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; background:var(--orange-pale); border-radius:15px; padding:14px 16px; margin-top:15px; }
+    .selected-destination strong { display:block; font-size:17px; }
+    .selected-destination p { margin:2px 0 0; color:#806d5b; font-size:11px; }
+    .selected-destination .pref-emoji { font-size:30px; }
+    .highlight-pills { display:flex; gap:6px; flex-wrap:wrap; margin-top:9px; }
+    .highlight-pill { padding:5px 8px; border-radius:999px; background:rgba(255,255,255,.75); color:#775f49; font-size:10px; font-weight:750; }
+    .range-row { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    input[type="range"] { width:100%; accent-color:var(--green); }
+    .range-value { min-width:52px; text-align:right; color:var(--green); font-size:13px; font-weight:900; }
+    .plan-panel { background:#fdfcf8; }
+    .plan-empty { border:1px dashed #cbd8ce; border-radius:16px; padding:25px; text-align:center; color:var(--muted); }
+    .plan-empty .big { font-size:31px; }
+    .plan-days { display:grid; gap:12px; }
+    .day-card { border:1px solid var(--line); border-radius:17px; overflow:hidden; background:white; }
+    .day-head { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:13px 16px; background:#f0f5ee; }
+    .day-head strong { font-size:14px; }
+    .day-head span { color:#71847a; font-size:10px; }
+    .timeline { padding:6px 16px 10px; }
+    .time-row { display:grid; grid-template-columns:66px 1fr 28px; gap:10px; align-items:start; padding:11px 0; border-bottom:1px solid #f0f1eb; }
+    .time-row:last-child { border-bottom:0; }
+    .time-label { padding-top:2px; color:#819087; font-size:10px; font-weight:850; }
+    .time-content { min-width:0; }
+    .time-content strong { display:block; margin-bottom:3px; font-size:12px; }
+    .time-content input { padding:7px 9px; font-size:12px; background:#fffefa; }
+    .time-content small { color:var(--muted); font-size:10px; }
+    .time-emoji { font-size:17px; }
+    .plan-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:17px; }
+    .note-box { margin-top:15px; border-radius:13px; background:#f5f2eb; padding:13px 15px; color:#6e746b; font-size:11px; }
+    .note-box strong { color:var(--ink); }
+    .side-card { background:var(--paper); border:1px solid rgba(33,58,52,.07); border-radius:19px; padding:18px; box-shadow:var(--shadow); }
+    .side-card h3 { margin:0 0 12px; font-size:14px; }
+    .progress-line { display:flex; justify-content:space-between; color:var(--muted); font-size:10px; margin-bottom:8px; }
+    .progress-track { height:7px; background:#eef0e9; border-radius:99px; overflow:hidden; }
+    .progress-track i { display:block; width:0; height:100%; background:#75a48f; transition:width .25s; }
+    .summary-dest { font-size:22px; font-weight:900; margin:2px 0; }
+    .summary-small { color:var(--muted); font-size:11px; }
+    .summary-divider { border-top:1px solid var(--line); margin:13px 0; }
+    .summary-row { display:flex; justify-content:space-between; gap:8px; font-size:11px; padding:4px 0; }
+    .summary-row span { color:var(--muted); }
+    .summary-row b { text-align:right; }
+    .side-cta { width:100%; margin-top:13px; }
+    .saving { margin:9px 0 0; text-align:center; min-height:16px; color:var(--muted); font-size:10px; }
+    .tip-list { list-style:none; padding:0; margin:0; display:grid; gap:10px; }
+    .tip-list li { display:flex; gap:9px; color:#687970; font-size:11px; }
+    .tip-list b { color:var(--green); }
+    .footer { padding:22px 0 35px; color:#8b968f; font-size:10px; text-align:center; }
+    .toast { position:fixed; left:50%; bottom:22px; z-index:20; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:#1e4f43; color:#fff; border-radius:999px; padding:10px 17px; font-size:12px; font-weight:800; box-shadow:0 10px 28px rgba(20,60,45,.2); transition:.2s; max-width:calc(100% - 30px); text-align:center; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    .hidden { display:none !important; }
+    @media (max-width:900px) {
+      .layout { grid-template-columns:minmax(0,1fr) 280px; gap:15px; }
+      .panel { padding:20px; }
+      .pref-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+    }
+    @media (max-width:720px) {
+      .wrap { width:min(100% - 26px, 560px); }
+      .hero { padding:32px 0 23px; }
+      .hero-grid { grid-template-columns:1fr; gap:5px; }
+      .hero-art { min-height:145px; justify-content:flex-start; padding-left:10px; }
+      .art-card { width:260px; min-height:130px; }
+      .family-emoji { font-size:44px; }
+      .art-sun { width:64px; height:64px; }
+      .art-hill { width:210px; height:90px; }
+      .art-hill.two { width:175px; height:85px; }
+      .note-one { left:0; top:0; }
+      .note-two { bottom:2px; }
+      .layout { grid-template-columns:minmax(0,1fr); }
+      .side-col { position:static; grid-row:1; grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .side-card { padding:14px; }
+      .side-card:first-child { grid-column:1/-1; }
+      .panel { padding:17px; border-radius:18px; }
+      .section-head { margin-bottom:15px; }
+      .profile-top { grid-template-columns:minmax(0,1fr) 125px auto; gap:7px; }
+      .pref-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+      .recommend-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .recommend-card { padding:9px; }
+      .recommend-card strong { font-size:13px; }
+    }
+    @media (max-width:430px) {
+      .wrap { width:calc(100% - 22px); }
+      .top-note { display:none; }
+      h1 { font-size:32px; }
+      .hero p { font-size:13px; }
+      .side-col { grid-template-columns:1fr 1fr; gap:9px; }
+      .side-card { padding:12px; }
+      .profile-top { grid-template-columns:minmax(0,1fr) 110px; }
+      .profile-top .remove-profile { grid-column:2; justify-self:end; margin-top:-4px; }
+      .pref-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .destination-tools { grid-template-columns:1fr; }
+      .recommend-grid { gap:6px; }
+      .recommend-card { padding:8px; }
+      .recommend-card .rank { font-size:9px; }
+      .recommend-card strong { font-size:12px; }
+      .recommend-card small { font-size:9px; }
+      .selected-destination { padding:12px; }
+      .form-grid { gap:11px; }
+      .time-row { grid-template-columns:53px minmax(0,1fr) 22px; gap:7px; }
+      .time-content input { font-size:11px; }
+      .btn { font-size:12px; padding:10px 12px; }
+    }
+    @media print {
+      body { background:white; }
+      .topbar,.hero,.steps,.side-col,.profile-panel,.destination-panel,.plan-actions,.footer,.no-print { display:none !important; }
+      .wrap { width:100%; }
+      .layout,.main-col { display:block; padding:0; }
+      .plan-panel { border:0; box-shadow:none; padding:0; }
+      .plan-panel .section-head { margin-bottom:12px; }
+      .day-card { break-inside:avoid; box-shadow:none; }
+      .time-content input { border:0; padding:0; }
+      #printHeading { display:block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand"><span class="brand-mark">✦</span><span>おでかけ家族会議<small>FAMILY TRIP PLANNER</small></span></div>
+      <div class="top-note">家族みんなの「好き」を、旅の目的地に。</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">🚙 47都道府県から、みんなの行きたい旅へ</div>
+          <h1>「好き」が集まると、<br><span>旅はもっと楽しくなる。</span></h1>
+          <p>おじいちゃんも、おとなも、こどもも。家族それぞれの「やってみたい」を教えてください。みんなの好みが重なる行き先と、わくわくする旅のしおりを一緒につくります。</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-card"><div class="art-sun"></div><div class="art-hill"></div><div class="art-hill two"></div><div class="family-emoji">👵🏻 👨🏻 👩🏻 👧🏻</div></div>
+          <div class="floating-note note-one">みんなの「好き」を集めよう ✨</div>
+          <div class="floating-note note-two">次の家族旅行、どこ行く？</div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="steps" aria-label="プラン作成の流れ">
+      <a class="step" href="#family"><b>1</b> 家族の「好き」を入力</a>
+      <a class="step" href="#destination"><b>2</b> 行き先を選ぶ</a>
+      <a class="step" href="#itinerary"><b>3</b> 旅のしおりをつくる</a>
+    </nav>
+
+    <div class="layout">
+      <div class="main-col">
+        <section class="panel profile-panel" id="family">
+          <div class="section-head">
+            <div class="section-title"><div class="section-num">01</div><div><h2>家族それぞれの「好き」を教えてね</h2><p class="section-sub">世代や好みに合わせて、旅の楽しみを見つけます。</p></div></div>
+            <button class="btn btn-light btn-small" id="addProfile">＋ 家族を追加</button>
+          </div>
+          <div class="profile-list" id="profileList"></div>
+          <div class="common-box"><strong>💛 家族の共通点</strong><div class="common-tags" id="commonTags"></div><span id="commonText">好みを選ぶと、共通点がここに出ます。</span></div>
+        </section>
+
+        <section class="panel destination-panel" id="destination">
+          <div class="section-head">
+            <div class="section-title"><div class="section-num">02</div><div><h2>47都道府県から行き先を選ぼう</h2><p class="section-sub">家族の好みからおすすめも提案します。気になる県をタップ！</p></div></div>
+          </div>
+          <div class="destination-tools">
+            <input id="prefSearch" type="text" placeholder="🔎 都道府県を検索（例：長野）" aria-label="都道府県を検索">
+            <select id="destinationSelect" aria-label="行き先を選択"></select>
+          </div>
+          <div class="region-row" id="regionFilters"></div>
+          <div class="pref-grid" id="prefGrid"></div>
+          <div class="recommend-block">
+            <div class="recommend-head"><strong>✨ 家族におすすめの行き先</strong><span>みんなの好みとの相性</span></div>
+            <div class="recommend-grid" id="recommendations"></div>
+          </div>
+          <div class="selected-destination" id="selectedDestination"></div>
+        </section>
+
+        <section class="panel" id="tripDetails">
+          <div class="section-head">
+            <div class="section-title"><div class="section-num">03</div><div><h2>旅のスタイルを決めよう</h2><p class="section-sub">日程や予算に合わせて、無理のないプランに。</p></div></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label for="tripDate">出発予定日</label><input type="date" id="tripDate"></div>
+            <div class="field"><label for="transport">移動手段</label><select id="transport"><option value="car">🚗 車・レンタカー</option><option value="train">🚄 電車・新幹線</option><option value="plane">✈️ 飛行機＋現地交通</option><option value="mixed">🚃 いろいろ組み合わせ</option></select></div>
+            <div class="field wide">
+              <div class="range-row"><label for="days">旅行の日数</label><span class="range-value" id="daysValue">2日間</span></div>
+              <input type="range" id="days" min="1" max="5" value="2" step="1">
+            </div>
+            <div class="field wide">
+              <div class="range-row"><label for="budget">1人あたりの予算（宿泊・交通・食事込みの目安）</label><span class="range-value" id="budgetValue">3万円</span></div>
+              <input type="range" id="budget" min="10000" max="100000" value="30000" step="5000">
+            </div>
+            <div class="field wide">
+              <div class="range-row"><label for="pace">旅のペース</label><span class="range-value" id="paceValue">のんびり</span></div>
+              <input type="range" id="pace" min="1" max="5" value="2" step="1">
+              <div style="display:flex;justify-content:space-between;color:#87948d;font-size:10px"><span>ゆったり休憩多め</span><span>あちこち満喫</span></div>
+            </div>
+          </div>
+          <div class="note-box"><strong>👣 家族にやさしい旅のヒント</strong><br>休憩を多めにしたり、移動距離を短くしたり。入力したペースと家族の好みに合わせて、ゆとりのある旅程を提案します。</div>
+        </section>
+
+        <section class="panel plan-panel" id="itinerary">
+          <div class="section-head">
+            <div class="section-title"><div class="section-num">04</div><div><h2>家族の旅のしおり</h2><p class="section-sub">旅程はあとから自由に書き換えられます。</p></div></div>
+          </div>
+          <div id="printHeading" class="hidden" style="margin-bottom:14px"><h2>家族旅行のしおり</h2><p id="printSub" class="section-sub"></p></div>
+          <div id="planContent"><div class="plan-empty"><div class="big">🧳</div><strong>家族の旅をつくりましょう！</strong><p>家族の好みと行き先を選んだら、<br>下のボタンで旅程をつくれます。</p><button class="btn btn-primary" id="generatePlanEmpty">✦ 旅のプランをつくる</button></div></div>
+          <div class="plan-actions">
+            <button class="btn btn-primary" id="generatePlan">✦ プランをつくり直す</button>
+            <button class="btn btn-light" id="copyPlan">📋 しおりをコピー</button>
+            <button class="btn btn-outline" id="printPlan">🖨 印刷する</button>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-col">
+        <section class="side-card">
+          <div class="progress-line"><span>旅の準備メーター</span><b id="progressText">準備中 25%</b></div>
+          <div class="progress-track"><i id="progressBar"></i></div>
+          <div class="soft-label" style="margin-top:15px">OUR DESTINATION</div>
+          <div class="summary-dest" id="summaryDest">長野県</div>
+          <div class="summary-small" id="summaryRegion">中部エリア</div>
+          <div class="summary-divider"></div>
+          <div class="summary-row"><span>旅のメンバー</span><b id="summaryPeople">3人</b></div>
+          <div class="summary-row"><span>旅行日数</span><b id="summaryDays">2日間</b></div>
+          <div class="summary-row"><span>1人あたり予算</span><b id="summaryBudget">3万円</b></div>
+          <button class="btn btn-primary side-cta" id="sideGenerate">旅のしおりをつくる →</button>
+          <button class="btn btn-light side-cta" id="saveTrip">💾 このプランを保存</button>
+          <p class="saving" id="saveStatus">入力内容はこのブラウザ内に保存できます。</p>
+        </section>
+        <section class="side-card">
+          <h3>🌱 みんなが楽しむコツ</h3>
+          <ul class="tip-list">
+            <li><b>01</b><span>全員の「やりたい」を1つずつ入れよう。</span></li>
+            <li><b>02</b><span>移動と休憩のバランスも大切に。</span></li>
+            <li><b>03</b><span>予定を詰めすぎず、寄り道も楽しもう。</span></li>
+          </ul>
+        </section>
+        <section class="side-card">
+          <h3>🔒 データについて</h3>
+          <p class="summary-small" style="margin:0">入力した家族の好みや旅程は外部へ送信されません。「保存」を押した場合も、この端末のブラウザ内だけに保存されます。</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="footer">家族みんなの「行きたい！」を、ひとつの旅に。　✦　おでかけ家族会議</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+      var interests = [
+        {id:"nature",label:"自然・絶景",icon:"🌿"},
+        {id:"food",label:"ご当地グルメ",icon:"🍜"},
+        {id:"history",label:"歴史・文化",icon:"🏯"},
+        {id:"animals",label:"動物・生きもの",icon:"🐾"},
+        {id:"outdoor",label:"アウトドア",icon:"🛶"},
+        {id:"onsen",label:"温泉・いやし",icon:"♨️"},
+        {id:"hands",label:"ものづくり体験",icon:"🎨"},
+        {id:"theme",label:"テーマパーク",icon:"🎡"},
+        {id:"shopping",label:"買い物・街歩き",icon:"🛍️"},
+        {id:"city",label:"カフェ・都会",icon:"☕"}
+      ];
+      var generations = ["祖父母世代","おとな世代","こども世代","家族・その他"];
+      var regions = ["すべて","北海道・東北","関東","中部","近畿","中国","四国","九州・沖縄"];
+      var prefectures = [
+        {name:"北海道",region:"北海道・東北",emoji:"🐻",tags:["nature","food","animals","outdoor"],intro:"雄大な自然と、おいしいものをめぐる旅。",spots:["旭山動物園","小樽運河","富良野の花畑"]},
+        {name:"青森県",region:"北海道・東北",emoji:"🍎",tags:["nature","food","history","outdoor"],intro:"四季の自然と、祭りや郷土の味に出会う旅。",spots:["奥入瀬渓流","弘前公園","ねぶたの家 ワ・ラッセ"]},
+        {name:"岩手県",region:"北海道・東北",emoji:"🌲",tags:["nature","history","outdoor","food"],intro:"森や渓谷、物語のある街をゆったり訪ねる旅。",spots:["中尊寺","浄土ヶ浜","小岩井農場"]},
+        {name:"宮城県",region:"北海道・東北",emoji:"🐟",tags:["food","nature","history","city"],intro:"海の幸と、街歩きや景勝地を楽しむ旅。",spots:["松島","仙台城跡","仙台うみの杜水族館"]},
+        {name:"秋田県",region:"北海道・東北",emoji:"🌾",tags:["nature","onsen","history","food"],intro:"温泉と郷土文化、のどかな風景に癒やされる旅。",spots:["乳頭温泉郷","角館武家屋敷通り","田沢湖"]},
+        {name:"山形県",region:"北海道・東北",emoji:"🍒",tags:["onsen","nature","food","history"],intro:"温泉や果物、山の景色を満喫する旅。",spots:["銀山温泉","蔵王の御釜","山寺"]},
+        {name:"福島県",region:"北海道・東北",emoji:"🏞️",tags:["nature","outdoor","onsen","history"],intro:"湖や高原、温泉街をめぐるのびのび旅。",spots:["大内宿","五色沼","鶴ヶ城"]},
+        {name:"茨城県",region:"関東",emoji:"🌼",tags:["nature","food","outdoor","animals"],intro:"花や海辺の景色と、旬のおいしさを楽しむ旅。",spots:["国営ひたち海浜公園","アクアワールド茨城県大洗水族館","袋田の滝"]},
+        {name:"栃木県",region:"関東",emoji:"🐒",tags:["nature","history","animals","onsen"],intro:"歴史ある社寺と高原リゾートを楽しむ旅。",spots:["日光東照宮","那須どうぶつ王国","華厳の滝"]},
+        {name:"群馬県",region:"関東",emoji:"♨️",tags:["onsen","nature","outdoor","food"],intro:"名湯と山の景色で、心も体もリフレッシュ。",spots:["草津温泉","富岡製糸場","吹割の滝"]},
+        {name:"埼玉県",region:"関東",emoji:"🚂",tags:["nature","history","hands","city"],intro:"レトロな街並みや自然、体験スポットをめぐる旅。",spots:["川越一番街","長瀞岩畳","鉄道博物館"]},
+        {name:"千葉県",region:"関東",emoji:"🐬",tags:["theme","nature","food","animals"],intro:"海辺のレジャーや、わくわくする体験がいっぱい。",spots:["鴨川シーワールド","東京ディズニーリゾート","鋸山"]},
+        {name:"東京都",region:"関東",emoji:"🗼",tags:["city","shopping","theme","food","history"],intro:"新しい発見とエンタメを楽しむ、街まるごと体験の旅。",spots:["上野公園・博物館","浅草寺・仲見世","お台場エリア"]},
+        {name:"神奈川県",region:"関東",emoji:"🌊",tags:["history","food","nature","shopping","city"],intro:"港町や古都、海辺の景色を楽しむ旅。",spots:["鎌倉・鶴岡八幡宮","横浜赤レンガ倉庫","箱根彫刻の森美術館"]},
+        {name:"新潟県",region:"中部",emoji:"🍚",tags:["food","nature","outdoor","onsen"],intro:"豊かな食と、山・海の自然に出会う旅。",spots:["清津峡","越後湯沢温泉","寺泊魚の市場通り"]},
+        {name:"富山県",region:"中部",emoji:"🏔️",tags:["nature","food","history","outdoor"],intro:"立山連峰の絶景と、海の幸を味わう旅。",spots:["立山黒部アルペンルート","雨晴海岸","富岩運河環水公園"]},
+        {name:"石川県",region:"中部",emoji:"🎨",tags:["history","food","culture","shopping"],intro:"伝統工芸や美しい街並み、おいしい料理を満喫。",spots:["兼六園","ひがし茶屋街","金沢21世紀美術館"]},
+        {name:"福井県",region:"中部",emoji:"🦕",tags:["animals","history","nature","hands"],intro:"恐竜や海辺の景色、ものづくりに出会う旅。",spots:["福井県立恐竜博物館","東尋坊","永平寺"]},
+        {name:"山梨県",region:"中部",emoji:"🍇",tags:["nature","outdoor","food","onsen"],intro:"富士山の眺めと果物、高原の空気を楽しむ旅。",spots:["河口湖","昇仙峡","山梨県立リニア見学センター"]},
+        {name:"長野県",region:"中部",emoji:"🏞️",tags:["nature","outdoor","onsen","history"],intro:"山々の絶景や温泉、歴史ある町をのんびり楽しむ旅。",spots:["上高地","松本城","善光寺"]},
+        {name:"岐阜県",region:"中部",emoji:"🏘️",tags:["history","nature","onsen","food"],intro:"昔ながらの町並みと山あいの温泉に癒やされる旅。",spots:["白川郷","飛騨高山 古い町並","下呂温泉"]},
+        {name:"静岡県",region:"中部",emoji:"🗻",tags:["nature","food","onsen","outdoor"],intro:"富士山や海、温泉とご当地グルメを楽しむ旅。",spots:["三保松原","伊豆シャボテン動物公園","浜名湖"]},
+        {name:"愛知県",region:"中部",emoji:"🚄",tags:["food","city","history","theme"],intro:"名古屋めしと個性豊かなミュージアムを楽しむ旅。",spots:["名古屋城","ジブリパーク","名古屋港水族館"]},
+        {name:"三重県",region:"近畿",emoji:"🦪",tags:["history","animals","food","nature"],intro:"伊勢の文化と海の幸、自然体験を楽しむ旅。",spots:["伊勢神宮","鳥羽水族館","なばなの里"]},
+        {name:"滋賀県",region:"近畿",emoji:"⛵",tags:["nature","history","outdoor","food"],intro:"琵琶湖の景色と歴史ある城や町をめぐる旅。",spots:["琵琶湖","彦根城","ラ コリーナ近江八幡"]},
+        {name:"京都府",region:"近畿",emoji:"⛩️",tags:["history","culture","food","shopping"],intro:"寺社や伝統文化、京の味をゆっくり味わう旅。",spots:["清水寺","嵐山","京都鉄道博物館"]},
+        {name:"大阪府",region:"近畿",emoji:"🎢",tags:["food","theme","city","shopping"],intro:"食いだおれとエンターテインメントを満喫する旅。",spots:["ユニバーサル・スタジオ・ジャパン","海遊館","大阪城公園"]},
+        {name:"兵庫県",region:"近畿",emoji:"🐄",tags:["history","food","nature","onsen"],intro:"港町や城、温泉と多彩なグルメをめぐる旅。",spots:["姫路城","神戸ハーバーランド","城崎温泉"]},
+        {name:"奈良県",region:"近畿",emoji:"🦌",tags:["history","nature","animals","culture"],intro:"歴史ある寺社と、自然の中で動物に出会う旅。",spots:["奈良公園","東大寺","ならまち"]},
+        {name:"和歌山県",region:"近畿",emoji:"🐼",tags:["nature","animals","onsen","food"],intro:"海や山の自然と温泉、味覚を楽しむ旅。",spots:["アドベンチャーワールド","白浜温泉","高野山"]},
+        {name:"鳥取県",region:"中国",emoji:"🏜️",tags:["nature","outdoor","food","animals"],intro:"砂丘や海岸の景色、自然の不思議に出会う旅。",spots:["鳥取砂丘","水木しげるロード","大山"]},
+        {name:"島根県",region:"中国",emoji:"🐇",tags:["history","nature","culture","food"],intro:"神話ゆかりの地と美しい庭園を訪ねる旅。",spots:["出雲大社","足立美術館","松江城"]},
+        {name:"岡山県",region:"中国",emoji:"🍑",tags:["history","food","nature","culture"],intro:"美しい庭園や城下町、フルーツを楽しむ旅。",spots:["岡山後楽園","倉敷美観地区","備中松山城"]},
+        {name:"広島県",region:"中国",emoji:"🦪",tags:["history","food","nature","sea"],intro:"平和について学び、瀬戸内の景色と味を楽しむ旅。",spots:["厳島神社","広島平和記念公園","尾道の町並み"]},
+        {name:"山口県",region:"中国",emoji:"🌉",tags:["nature","history","food","outdoor"],intro:"絶景ドライブや歴史散策、ご当地グルメを楽しむ旅。",spots:["角島大橋","秋芳洞","錦帯橋"]},
+        {name:"徳島県",region:"四国",emoji:"🌀",tags:["nature","outdoor","hands","food"],intro:"大自然の迫力と、地域ならではの体験を楽しむ旅。",spots:["鳴門の渦潮","大歩危・小歩危","祖谷のかずら橋"]},
+        {name:"香川県",region:"四国",emoji:"🍜",tags:["food","sea","history","nature"],intro:"うどん巡りとアート、穏やかな島時間を楽しむ旅。",spots:["栗林公園","父母ヶ浜","直島"]},
+        {name:"愛媛県",region:"四国",emoji:"🍊",tags:["onsen","food","history","nature"],intro:"温泉やお城、柑橘の味と海沿いの景色を満喫。",spots:["道後温泉","松山城","しまなみ海道"]},
+        {name:"高知県",region:"四国",emoji:"🌊",tags:["nature","outdoor","food","sea"],intro:"清流や太平洋の自然と、豪快な食を楽しむ旅。",spots:["四万十川","桂浜","ひろめ市場"]},
+        {name:"福岡県",region:"九州・沖縄",emoji:"🍜",tags:["food","city","culture","shopping"],intro:"屋台グルメや街歩き、文化スポットを楽しむ旅。",spots:["太宰府天満宮","門司港レトロ","大濠公園"]},
+        {name:"佐賀県",region:"九州・沖縄",emoji:"🏺",tags:["history","food","hands","nature"],intro:"焼き物の里や温泉、豊かな食を楽しむ旅。",spots:["有田の町並み","吉野ヶ里歴史公園","嬉野温泉"]},
+        {name:"長崎県",region:"九州・沖縄",emoji:"🚢",tags:["history","sea","food","culture"],intro:"異国情緒ある街並みと港の景色を満喫する旅。",spots:["グラバー園","長崎新地中華街","ハウステンボス"]},
+        {name:"熊本県",region:"九州・沖縄",emoji:"🐻",tags:["nature","history","food","outdoor"],intro:"雄大な火山の風景と城下町、ご当地グルメを楽しむ旅。",spots:["熊本城","阿蘇山周辺","黒川温泉"]},
+        {name:"大分県",region:"九州・沖縄",emoji:"♨️",tags:["onsen","nature","food","outdoor"],intro:"湯けむりの温泉街と自然の景色に癒やされる旅。",spots:["別府地獄めぐり","由布院","九重夢大吊橋"]},
+        {name:"宮崎県",region:"九州・沖縄",emoji:"🌴",tags:["nature","outdoor","food","sea"],intro:"南国の海岸線と神話の景色、太陽の恵みを楽しむ旅。",spots:["高千穂峡","青島","サンメッセ日南"]},
+        {name:"鹿児島県",region:"九州・沖縄",emoji:"🌋",tags:["nature","onsen","history","food"],intro:"火山と温泉、歴史や食文化にふれる旅。",spots:["桜島","仙巌園","指宿の砂むし温泉"]},
+        {name:"沖縄県",region:"九州・沖縄",emoji:"🐠",tags:["sea","nature","food","animals","outdoor"],intro:"青い海と島の文化、のんびりした時間を楽しむ旅。",spots:["美ら海水族館","首里城公園","古宇利島"]}
+      ];
+      var activity = {
+        nature:"自然の景色を楽しむ散策・展望スポットめぐり",
+        food:"地元の名物や旬の味を楽しむご当地ランチ",
+        history:"歴史ある町並みや文化スポットをゆっくり見学",
+        animals:"動物や生きものに出会えるスポットへ",
+        outdoor:"景色のよい場所で気軽なアウトドア体験",
+        onsen:"温泉・足湯でひと休み。無理せずリラックス",
+        hands:"みんなで楽しめるものづくり・文化体験",
+        theme:"家族みんなで盛り上がるレジャーを満喫",
+        shopping:"地元のお店や市場でおみやげ探し",
+        city:"街歩きとカフェで、気ままな寄り道タイム",
+        sea:"海辺の景色や水辺のアクティビティを楽しむ"
+      };
+      var profiles = [
+        {name:"おばあちゃん",generation:"祖父母世代",likes:["food","onsen","history","nature"]},
+        {name:"おとな",generation:"おとな世代",likes:["food","nature","history","onsen"]},
+        {name:"こども",generation:"こども世代",likes:["animals","theme","hands","outdoor"]}
+      ];
+      var selectedRegion = "すべて";
+      var selectedPref = "長野県";
+      var itinerary = [];
+      var toastTimer = null;
+      var el = function(id){ return document.getElementById(id); };
+      var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
+      function showToast(message) {
+        var t = el("toast"); t.textContent = message; t.classList.add("show");
+        clearTimeout(toastTimer); toastTimer = setTimeout(function(){t.classList.remove("show");},2300);
+      }
+      function getPref(name) { return prefectures.find(function(p){return p.name === name;}) || prefectures[19]; }
+      function getPreferenceCounts() {
+        var counts = {};
+        interests.forEach(function(x){counts[x.id]=0;});
+        profiles.forEach(function(p){p.likes.forEach(function(id){counts[id]=(counts[id]||0)+1;});});
+        return counts;
+      }
+      function getCommonLikes() {
+        if (!profiles.length) return [];
+        return interests.filter(function(i){return profiles.every(function(p){return p.likes.indexOf(i.id)!==-1;});});
+      }
+      function scorePref(pref) {
+        var counts = getPreferenceCounts(), score = 0, total = 0;
+        pref.tags.forEach(function(tag){ score += (counts[tag] || 0) * 3; total += counts[tag] || 0; });
+        var common = getCommonLikes();
+        common.forEach(function(i){ if (pref.tags.indexOf(i.id)!==-1) score += 3; });
+        return score;
+      }
+      function renderProfiles() {
+        var root = el("profileList");
+        root.innerHTML = profiles.map(function(p,index){
+          return '<article class="profile-card" data-profile="'+index+'"><div class="profile-top">'+
+            '<div class="field"><label>呼び名</label><input class="profile-name" type="text" data-action="name" value="'+esc(p.name)+'" placeholder="例：おじいちゃん"></div>'+
+            '<div class="field"><label>世代</label><select data-action="generation">'+generations.map(function(g){return '<option'+(p.generation===g?' selected':'')+'>'+g+'</option>';}).join("")+'</select></div>'+
+            (profiles.length>1?'<button class="btn btn-quiet btn-small remove-profile" data-action="remove" aria-label="'+esc(p.name)+'を削除">✕ 削除</button>':'<span></span>')+
+            '</div><div class="soft-label" style="margin-bottom:8px">好きなことを選んでね（複数選択OK）</div><div class="interest-row">'+
+            interests.map(function(i){return '<button type="button" class="interest-chip" data-action="like" data-like="'+i.id+'" aria-pressed="'+(p.likes.indexOf(i.id)!==-1)+'">'+i.icon+' '+i.label+'</button>';}).join("")+
+            '</div></article>';
+        }).join("");
+        renderCommon();
+        updateSummary();
+      }
+      function renderCommon() {
+        var common = getCommonLikes();
+        el("commonTags").innerHTML = common.map(function(i){return '<span class="common-tag">'+i.icon+' '+i.label+'</span>';}).join("");
+        el("commonText").textContent = common.length ? "家族みんなが好きなこと！" : "共通点がなくても大丈夫。それぞれの楽しみを組み合わせよう。";
+      }
+      function renderRegions() {
+        el("regionFilters").innerHTML = regions.map(function(r){return '<button type="button" class="region-btn'+(selectedRegion===r?' active':'')+'" data-region="'+r+'">'+r+'</button>';}).join("");
+      }
+      function renderPrefectures() {
+        var q = el("prefSearch").value.trim();
+        var visible = prefectures.filter(function(p){
+          return (selectedRegion==="すべて" || p.region===selectedRegion) && (!q || p.name.indexOf(q)!==-1);
+        });
+        el("prefGrid").innerHTML = visible.map(function(p){return '<button type="button" class="pref-btn'+(p.name===selectedPref?' selected':'')+'" data-pref="'+p.name+'">'+p.name+'</button>';}).join("");
+        if (!visible.length) el("prefGrid").innerHTML = '<p class="summary-small" style="grid-column:1/-1">該当する都道府県がありません。検索語を変えてみてね。</p>';
+      }
+      function renderSelect() {
+        el("destinationSelect").innerHTML = prefectures.map(function(p){return '<option value="'+p.name+'"'+(p.name===selectedPref?' selected':'')+'>'+p.name+'　（'+p.region+'）</option>';}).join("");
+      }
+      function renderRecommendations() {
+        var sorted = prefectures.map(function(p){return {pref:p,score:scorePref(p)};}).sort(function(a,b){return b.score-a.score || a.pref.name.localeCompare(b.pref.name,"ja");}).slice(0,3);
+        var max = Math.max(1,sorted[0].score);
+        el("recommendations").innerHTML = sorted.map(function(item,index){
+          var p=item.pref;
+          return '<button type="button" class="recommend-card'+(p.name===selectedPref?' current':'')+'" data-recommend="'+p.name+'"><span class="rank">RECOMMEND 0'+(index+1)+'</span><strong>'+p.emoji+' '+p.name+'</strong><small>'+p.intro+'</small><div class="scorebar"><i style="width:'+Math.max(7,(item.score/max)*100)+'%"></i></div></button>';
+        }).join("");
+      }
+      function renderDestination() {
+        var p=getPref(selectedPref);
+        el("selectedDestination").innerHTML = '<div><div class="soft-label">SELECTED DESTINATION</div><strong>'+p.emoji+' '+p.name+'</strong><p>'+p.intro+'</p><div class="highlight-pills">'+p.spots.map(function(s){return '<span class="highlight-pill">📍 '+s+'</span>';}).join("")+'</div></div><div class="pref-emoji">'+p.emoji+'</div>';
+        el("summaryDest").textContent=p.name;
+        el("summaryRegion").textContent=p.region+"エリア";
+      }
+      function renderAllDestination() {
+        renderSelect(); renderRegions(); renderPrefectures(); renderRecommendations(); renderDestination(); updateSummary();
+      }
+      function choosePref(name) {
+        if (!getPref(name)) return;
+        selectedPref=name; renderAllDestination(); updateProgress();
+      }
+      function updateSummary() {
+        el("summaryPeople").textContent=profiles.length+"人";
+        el("summaryDays").textContent=el("days").value+"日間";
+        el("summaryBudget").textContent=Number(el("budget").value).toLocaleString("ja-JP")+"円";
+      }
+      function updateProgress() {
+        var pct=20;
+        if (profiles.length>=2) pct+=20;
+        if (profiles.some(function(p){return p.likes.length>0;})) pct+=20;
+        if (selectedPref) pct+=20;
+        if (itinerary.length) pct+=20;
+        el("progressBar").style.width=pct+"%";
+        el("progressText").textContent=(pct===100?"準備ばっちり！": "準備中 "+pct+"%");
+      }
+      function formatBudget(v) { return Number(v)>=10000 ? (Number(v)/10000)+"万円" : Number(v).toLocaleString("ja-JP")+"円"; }
+      function updateControls() {
+        el("daysValue").textContent=el("days").value+"日間";
+        el("budgetValue").textContent=formatBudget(el("budget").value);
+        var pace=["ゆったり","のんびり","ほどよく","しっかり","たっぷり満喫"];
+        el("paceValue").textContent=pace[Number(el("pace").value)-1];
+        updateSummary(); updateProgress();
+      }
+      function getFavoriteTags() {
+        var counts=getPreferenceCounts();
+        return interests.slice().sort(function(a,b){return (counts[b.id]||0)-(counts[a.id]||0);}).filter(function(i){return (counts[i.id]||0)>0;});
+      }
+      function pickActivity(exclude) {
+        var counts=getPreferenceCounts();
+        var ranked=interests.filter(function(i){return !exclude || exclude.indexOf(i.id)===-1;}).sort(function(a,b){
+          return (counts[b.id]||0)-(counts[a.id]||0);
+        });
+        var chosen=ranked.find(function(i){return (counts[i.id]||0)>0;}) || ranked[0];
+        return chosen ? {id:chosen.id,label:chosen.label,text:activity[chosen.id] || "家族で楽しめる体験を満喫"} : {id:"nature",label:"自然",text:activity.nature};
+      }
+      function transportText() {
+        var map={car:"車・レンタカー",train:"電車・新幹線",plane:"飛行機＋現地交通",mixed:"いろいろ組み合わせ"};
+        return map[el("transport").value] || map.car;
+      }
+      function formatDate(dateStr) {
+        if (!dateStr) return "日程未定";
+        var d=new Date(dateStr+"T00:00:00");
+        if (isNaN(d.getTime())) return "日程未定";
+        return (d.getMonth()+1)+"月"+d.getDate()+"日（"+["日","月","火","水","木","金","土"][d.getDay()]+"）";
+      }
+      function generateItinerary() {
+        var pref=getPref(selectedPref), days=Number(el("days").value), pace=Number(el("pace").value);
+        var fav=getFavoriteTags(), chosenTag=pickActivity([]), secondTag=pickActivity([chosenTag.id]);
+        var morningList = pref.spots;
+        var paceHint=pace<=2 ? "休憩をはさみながら、時間に余裕をもって" : pace>=4 ? "気になる場所をもう1か所追加して" : "無理のないペースで";
+        itinerary=[];
+        for (var day=0;day<days;day++) {
+          var spot=morningList[day % morningList.length];
+          var afternoonSpot=morningList[(day+1) % morningList.length];
+          var morningText=day===0 ? spot+"を訪ねて、旅のスタート！" : (day===days-1 ? afternoonSpot+"で旅の思い出づくり" : afternoonSpot+"をのんびり散策");
+          var middayText=activity.food;
+          var afternoonText=day===0 ? chosenTag.text : secondTag.text;
+          if (day>1 && fav.length) afternoonText=activity[fav[day%fav.length].id] || afternoonText;
+          var eveningText=pace<=2 ? "宿でゆっくり。家族で今日の思い出をおしゃべり" : "夕食は地元の味を楽しんで、夜はゆっくり休もう";
+          if (pref.tags.indexOf("onsen")!==-1 && day===days-1) eveningText="温泉やお風呂で旅の疲れを癒やそう";
+          var rows=[
+            {time:"午前",emoji:"🌤️",title:"おでかけ",text:morningText,sub:paceHint+"楽しもう。"},
+            {time:"お昼",emoji:"🍴",title:"ランチ",text:middayText,sub:"家族で食べたいものを相談してみよう。"},
+            {time:"午後",emoji:"🌿",title:"家族のお楽しみ",text:afternoonText,sub:"それぞれの「好き」が主役の時間。"},
+            {time:"夕方",emoji:"🌙",title:"ひと休み",text:eveningText,sub:"帰り道や宿までの移動はゆとりをもって。"}
+          ];
+          if (pace===1) rows.splice(2,1,{time:"午後",emoji:"☕",title:"のんびり休憩",text:"カフェや景色のよい場所で、自由に過ごす時間",sub:"予定を詰めず、その日の気分で。"});
+          itinerary.push({day:day+1,rows:rows});
+        }
+        renderItinerary();
+        updateProgress();
+        el("itinerary").scrollIntoView({behavior:"smooth",block:"start"});
+        showToast("家族の旅のしおりができました！");
+      }
+      function renderItinerary() {
+        if (!itinerary.length) return;
+        var p=getPref(selectedPref);
+        el("printSub").textContent=p.name+"　｜　"+formatDate(el("tripDate").value)+"出発　｜　"+itinerary.length+"日間";
+        el("planContent").innerHTML='<div class="plan-days">'+itinerary.map(function(d){
+          return '<article class="day-card"><div class="day-head"><strong>DAY '+String(d.day).padStart(2,"0")+'　'+(d.day===1?"旅のはじまり":d.day===itinerary.length?"旅のしめくくり":"家族で楽しむ一日")+'</strong><span>'+formatDate(addDays(el("tripDate").value,d.day-1))+'</span></div><div class="timeline">'+
+            d.rows.map(function(r,idx){return '<div class="time-row"><div class="time-label">'+r.time+'</div><div class="time-content"><strong>'+r.title+'</strong><input type="text" data-day="'+(d.day-1)+'" data-row="'+idx+'" value="'+esc(r.text)+'" aria-label="DAY '+d.day+' '+r.title+'"><small>'+r.sub+'</small></div><div class="time-emoji">'+r.emoji+'</div></div>';}).join("")+
+            '</div></article>';
+        }).join("")+'</div><div class="note-box"><strong>🎒 出発前にチェック</strong><br>交通手段：'+transportText()+' ／ 予算目安：1人 '+formatBudget(el("budget").value)+' ／ 家族の人数：'+profiles.length+'人<br>営業時間・休館日・予約の要否、移動時間は出発前に各施設の公式情報で確認してください。</div>';
+      }
+      function addDays(dateStr,offset) {
+        if (!dateStr) return "日程未定";
+        var d=new Date(dateStr+"T00:00:00"); d.setDate(d.getDate()+offset);
+        return formatDate(d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"));
+      }
+      function planText() {
+        var p=getPref(selectedPref);
+        var lines=["家族旅行のしおり","行き先："+p.name+"（"+p.region+"）","出発："+formatDate(el("tripDate").value)+"／"+el("days").value+"日間","メンバー："+profiles.map(function(x){return x.name+"（"+x.generation+"）";}).join("、"),"移動："+transportText(),"予算目安：1人 "+formatBudget(el("budget").value)," "];
+        itinerary.forEach(function(d){
+          lines.push("DAY "+d.day+"　"+addDays(el("tripDate").value,d.day-1));
+          d.rows.forEach(function(r,idx){
+            var input=document.querySelector('[data-day="'+(d.day-1)+'"][data-row="'+idx+'"]');
+            lines.push("  "+r.time+"｜"+r.title+"："+(input?input.value:r.text));
+          });
+          lines.push("");
+        });
+        lines.push("※営業時間・休館日・予約・移動時間は事前に確認してください。");
+        return lines.join("\n");
+      }
+      function saveDraft() {
+        var data={profiles:profiles,selectedPref:selectedPref,tripDate:el("tripDate").value,days:el("days").value,budget:el("budget").value,pace:el("pace").value,transport:el("transport").value,itinerary:itinerary};
+        try { localStorage.setItem("familyTripPlannerDraft",JSON.stringify(data)); el("saveStatus").textContent="この端末に保存しました ✓"; showToast("このブラウザにプランを保存しました"); }
+        catch(e){el("saveStatus").textContent="保存できませんでした。ブラウザの設定をご確認ください。"; showToast("保存できませんでした");}
+      }
+      function loadDraft() {
+        try {
+          var raw=localStorage.getItem("familyTripPlannerDraft");
+          if (!raw) return;
+          var d=JSON.parse(raw);
+          if (Array.isArray(d.profiles) && d.profiles.length) profiles=d.profiles;
+          if (getPref(d.selectedPref)) selectedPref=d.selectedPref;
+          if (d.tripDate) el("tripDate").value=d.tripDate;
+          if (d.days) el("days").value=d.days;
+          if (d.budget) el("budget").value=d.budget;
+          if (d.pace) el("pace").value=d.pace;
+          if (d.transport) el("transport").value=d.transport;
+          if (Array.isArray(d.itinerary)) itinerary=d.itinerary;
+          if (itinerary.length) renderItinerary();
+        } catch(e) { /* 保存データが壊れている場合は初期状態で続行 */ }
+      }
+      function addProfile() {
+        profiles.push({name:"家族 "+(profiles.length+1),generation:"家族・その他",likes:[]});
+        renderProfiles(); updateProgress(); showToast("家族を追加しました");
+      }
+      el("profileList").addEventListener("input",function(e){
+        var card=e.target.closest(".profile-card"); if (!card) return;
+        var idx=Number(card.getAttribute("data-profile"));
+        if (e.target.dataset.action==="name") {profiles[idx].name=e.target.value; updateSummary();}
+      });
+      el("profileList").addEventListener("change",function(e){
+        var card=e.target.closest(".profile-card"); if (!card) return;
+        var idx=Number(card.getAttribute("data-profile"));
+        if (e.target.dataset.action==="generation") profiles[idx].generation=e.target.value;
+      });
+      el("profileList").addEventListener("click",function(e){
+        var b=e.target.closest("button[data-action]"); if (!b) return;
+        var card=b.closest(".profile-card"), idx=Number(card.getAttribute("data-profile")), action=b.dataset.action;
+        if (action==="like") {
+          var id=b.dataset.like, pos=profiles[idx].likes.indexOf(id);
+          if (pos===-1) profiles[idx].likes.push(id); else profiles[idx].likes.splice(pos,1);
+          b.setAttribute("aria-pressed",String(pos===-1)); renderCommon(); renderRecommendations(); updateProgress();
+        }
+        if (action==="remove") {profiles.splice(idx,1); renderProfiles(); renderRecommendations(); updateProgress();}
+      });
+      el("addProfile").addEventListener("click",addProfile);
+      el("regionFilters").addEventListener("click",function(e){
+        var b=e.target.closest("[data-region]"); if (!b) return;
+        selectedRegion=b.dataset.region; renderRegions(); renderPrefectures();
+      });
+      el("prefGrid").addEventListener("click",function(e){
+        var b=e.target.closest("[data-pref]"); if (b) choosePref(b.dataset.pref);
+      });
+      el("recommendations").addEventListener("click",function(e){
+        var b=e.target.closest("[data-recommend]"); if (b) choosePref(b.dataset.recommend);
+      });
+      el("destinationSelect").addEventListener("change",function(e){choosePref(e.target.value);});
+      el("prefSearch").addEventListener("input",renderPrefectures);
+      ["days","budget","pace"].forEach(function(id){el(id).addEventListener("input",updateControls);});
+      ["transport","tripDate"].forEach(function(id){el(id).addEventListener("change",function(){updateSummary(); if(itinerary.length) renderItinerary();});});
+      ["generatePlan","generatePlanEmpty","sideGenerate"].forEach(function(id){el(id).addEventListener("click",generateItinerary);});
+      el("copyPlan").addEventListener("click",function(){
+        if (!itinerary.length) {showToast("先に旅のプランをつくってね");return;}
+        var text=planText();
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){showToast("しおりをコピーしました");}).catch(function(){fallbackCopy(text);});
+        else fallbackCopy(text);
+      });
+      function fallbackCopy(text) {
+        var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select();
+        try {document.execCommand("copy");showToast("しおりをコピーしました");} catch(e){showToast("コピーできませんでした");}
+        ta.remove();
+      }
+      el("printPlan").addEventListener("click",function(){if(!itinerary.length){showToast("先に旅のプランをつくってね");return;}window.print();});
+      el("saveTrip").addEventListener("click",saveDraft);
+      var now=new Date(), today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+      el("tripDate").value=today;
+      loadDraft();
+      renderProfiles(); renderAllDestination(); updateControls();
+      if (itinerary.length) renderItinerary();
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
